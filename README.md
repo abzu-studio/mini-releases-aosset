@@ -1,4 +1,18 @@
+<div align="center">
+
 # aosset
+
+**Display, sound, network, theme and modules, as a module.**<br>
+The settings of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-aosset?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-aosset/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosset)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-aosset/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 Agent OS Settings: display, sound, network, theme, session, backups, updates,
 companion, your AI agent and modules in one window, instead of editing config
@@ -27,7 +41,7 @@ files.
     night light is on, sleeps until the choice or the theme changes, and
     exits when it is turned off. Saved in `~/.config/agent-os/night`.
 - **Sound:** the output and microphone. These are the mixer's own device
-  picks ([aosmix](../aosmix) A1 and Mic), so the two always agree.
+  picks ([aosmix](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosmix) A1 and Mic), so the two always agree.
 - **Network:** Wi-Fi on or off, nearby networks, the wired link, through
   NetworkManager (`nmcli`). A new secured network asks for its password in
   a terminal.
@@ -47,14 +61,14 @@ files.
   destination and password are asked in a terminal (`scripts/backup init`),
   never in Settings, and kept in `~/.config/agent-os/backup.env`.
 - **Companion:** the address to open on a phone, tablet or laptop, and the
-  devices paired with the [companion app](../aospad), each with Forget. A
+  devices paired with the [companion app](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aospad), each with Forget. A
   forgotten device is cut off at once and has to pair with a new code.
-- **Agent:** the AI agents installed (from [aosagent](../aosagent)'s
+- **Agent:** the AI agents installed (from [aosagent](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosagent)'s
   registry); tap one to make it yours. Super+A, the bar, the palette and
   Super+Print follow it (`~/.config/agent-os/agent`). Agents themselves are
   modules: `claude` (the default), `codex`, `gemini`.
 - **Modules:** first what this machine was detected with
-  ([hardware](../../../docs/hardware.md)), then the optional modules in `dotfiles/modules.txt`, switched on
+  ([hardware](https://github.com/abzu-studio/agent-os/blob/main/docs/hardware.md)), then the optional modules in `dotfiles/modules.txt`, switched on
   in the host's `host.conf`. They apply when the installer runs; Settings
   says when that is still to do and can start it in a terminal.
 
@@ -86,3 +100,23 @@ change. `--preview SECTION FILE.ppm` renders a section without Wayland.
 While a slider is dragged it sends at most a value per 60 ms, the pace a
 monitor's DDC/CI takes. `aosdisplay` (night light holder, brightness keys)
 is a second, small binary of the same crate with no window.
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-aosset/releases/latest/download
+curl -fLO $u/aosset-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
+tar xf aosset-x86_64.tar.gz && install -Dm755 -t ~/.local/bin aosset/aosset
+```
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/aosset`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosset), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
